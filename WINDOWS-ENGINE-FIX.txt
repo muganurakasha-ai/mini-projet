@@ -1,0 +1,16 @@
+WINDOWS PYTHON ENGINE NOTE
+==========================
+
+The ParkWise Python eligibility service uses only Python's standard library.
+It does not import FastAPI, Pydantic, pydantic_core, Uvicorn or compiled Python
+extensions. This was chosen because Windows Application Control blocked the
+compiled pydantic_core extension in the target environment.
+
+Supported Python: 3.10+
+Engine start command (from the project root):
+  .\engine\.venv\Scripts\python.exe .\engine\run.py
+
+Health endpoint:
+  http://127.0.0.1:5001/health
+
+No pip requirements are needed for the Python engine.

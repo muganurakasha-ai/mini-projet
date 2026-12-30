@@ -1,0 +1,3 @@
+# No third-party runtime dependencies are required.
+# The eligibility and ranking service uses only the Python 3.10+ standard library.
+# Optional developer test runner: python -m pip install pytest

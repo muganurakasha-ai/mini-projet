@@ -1,0 +1,5 @@
+import { cn } from '../../lib/utils'
+export const Input = ({ className, ...props }) => <input className={cn('flex h-10 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 shadow-sm outline-none transition focus:border-zinc-400 focus:ring-2 focus:ring-zinc-200 disabled:cursor-not-allowed disabled:opacity-50', className)} {...props} />
+export const Label = ({ className, ...props }) => <label className={cn('mb-1.5 block text-xs font-medium text-zinc-600', className)} {...props} />
+export const Select = ({ className, children, ...props }) => <select className={cn('flex h-10 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-800 shadow-sm outline-none transition focus:border-zinc-400 focus:ring-2 focus:ring-zinc-200', className)} {...props}>{children}</select>
+export const Textarea = ({ className, ...props }) => <textarea className={cn('flex min-h-24 w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none focus:border-zinc-400 focus:ring-2 focus:ring-zinc-200', className)} {...props} />

@@ -1,0 +1,29 @@
+PARKWISE 4.4.0 — START HERE
+==========================
+
+1. Extract this project to a writable folder, e.g. D:\ParkWise-CPSRR.
+2. Install Node.js 20+, Python 3.10+ and MySQL 8+.
+3. Read README.md and docs\DATABASE_UPGRADE.md before running SQL.
+4. Edit the included server\.env file. There is no .env.example.
+5. For a brand-new empty database only, execute database\schema.sql.
+   For an existing database, back it up and apply the incremental migrations
+   described in docs\DATABASE_UPGRADE.md. Never run schema.sql over live data.
+6. Use student_roster_template.csv with an official student export from the
+   campus ERP/academic office. The project contains no fabricated student USNs.
+7. Run setup.bat once from the project root, then run start.bat.
+8. Open http://localhost:5173 and sign in as the configured administrator.
+9. Create actual zones/bays, import the official roster, and test a valid and
+   invalid student USN registration.
+
+Identity and recovery:
+- No SMS, OTP, MSG91, DLT, sender ID or external email provider is used.
+- A student with an exact match against an active roster entry is activated
+  automatically and receives a session. An unknown/inactive/mismatched USN is
+  rejected. Roster matching is not proof of physical identity.
+- Visitors are reviewed by an administrator.
+- Faculty/principal accounts are provisioned by an administrator.
+- Forgot-password requests are reviewed by an administrator, who issues a
+  one-time temporary password after checking the person's identity.
+
+Do not share server\.env. Do not use invented USNs. See README.md for full
+setup instructions and docs\DATABASE_UPGRADE.md for migration choices.
